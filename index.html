@@ -202,7 +202,7 @@ body.menu-aberto .gaveta{opacity:1;visibility:visible}
 .selos{display:grid;gap:0}
 .selo{display:flex;gap:22px;align-items:center;padding:26px 0;border-bottom:1px solid var(--linha)}
 .selo:first-child{border-top:1px solid var(--linha)}
-.selo svg{width:42px;height:42px;color:var(--ouro);flex:none}
+.selo svg{width:42px;height:42px;min-width:42px;color:var(--ouro);flex:none}
 .selo b{display:block;font:500 1.35rem/1.2 var(--serif);color:#fff}
 .selo span{font-size:.92rem;color:var(--mudo)}
 
@@ -297,7 +297,7 @@ body.menu-aberto .gaveta{opacity:1;visibility:visible}
 .trat h3{font-size:2.1rem;line-height:1.05;margin:14px 0 12px}
 .trat p{font-size:.95rem;color:#B9C3D4;margin-bottom:22px}
 .trat .mais{font:500 .7rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ouro2);display:inline-flex;gap:10px;align-items:center}
-.trat .mais svg{width:16px;transition:transform .4s var(--ease)}
+.trat .mais svg{width:16px;height:16px;transition:transform .4s var(--ease)}
 .trat:hover .mais svg{transform:translateX(6px)}
 .trat.sem-foto{background:radial-gradient(500px 400px at 70% 20%,#18396B,transparent 70%),linear-gradient(160deg,var(--marinho2),var(--abismo))}
 .trat.sem-foto .orn{position:absolute;top:44px;right:34px;width:110px;opacity:.9}
@@ -321,7 +321,7 @@ body.menu-aberto .gaveta{opacity:1;visibility:visible}
 .local-info{padding:clamp(34px,5vw,70px);display:flex;flex-direction:column;gap:26px;background:linear-gradient(160deg,var(--marinho2),var(--noite))}
 .local-info h2{font-size:clamp(2.1rem,3.6vw,3.2rem)}
 .dado{display:flex;gap:18px;align-items:flex-start}
-.dado svg{width:22px;color:var(--ouro);flex:none;margin-top:4px}
+.dado svg{width:22px;height:22px;color:var(--ouro);flex:none;margin-top:2px}
 .dado b{display:block;font:500 .68rem var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ouro);margin-bottom:4px}
 .dado span,.dado a{color:#D3DAE6;text-decoration:none}
 .mapa{min-height:480px;position:relative;background:#0A1A33}
@@ -390,6 +390,19 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
   .mapa{min-height:340px}
   .faq .resp{padding-right:10px}
   .zap{right:16px;bottom:16px}.zap .balao{display:none}
+  .zap .bola{width:56px;height:56px}
+  .sec{padding:80px 0}
+  h2{font-size:clamp(2.1rem,9vw,2.8rem)}
+  .hero h1{font-size:clamp(2.8rem,13vw,3.6rem)}
+  .local-info{padding:34px 24px}
+  .dado{gap:14px}
+  .res-topo{margin-bottom:34px}
+  .comparador{aspect-ratio:3/4}
+  .numeros .wrap{gap:36px}
+  .grande{font-size:clamp(4.6rem,24vw,7rem)}
+  .letreiro span{font-size:1.3rem}
+  .final{padding:100px 0}
+  .legal{flex-direction:column}
   .cookies{left:12px;right:12px;bottom:96px;max-width:none}
   .brilho-cursor{display:none}
 }
@@ -734,7 +747,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
     </div>
     <div class="legal">
       <span id="rt-linha"></span>
-      <span>© <span id="ano"></span> Instituto Santoro · Rio de Janeiro. Resultados variam de pessoa para pessoa. As informações deste site não substituem a consulta médica.</span>
+      <span>© 2020 Instituto Santoro · Rio de Janeiro. Resultados variam de pessoa para pessoa. As informações deste site não substituem a consulta médica.</span>
     </div>
   </div>
 </footer>
@@ -769,7 +782,6 @@ window.SANTORO = {
 (function(){
   const C = window.SANTORO;
   const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
-  document.getElementById('ano').textContent = new Date().getFullYear();
   const rt = C.diretorTecnico;
   if (rt.nome) $('#rt-linha').textContent = `Diretor técnico médico: ${rt.nome} · CRM-RJ ${rt.crm}${rt.rqe ? ' · RQE ' + rt.rqe : ''}`;
 
