@@ -373,7 +373,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
   body{font-size:16px}
   .faixa{display:none}
   .hero{align-items:flex-end}
-  .hero .wrap{padding-top:40vh;padding-bottom:90px}
+  .hero .wrap{padding-top:min(300px,36vh);padding-bottom:90px}
   .hero-provas{margin-top:44px}
   .hero-provas b{font-size:1.7rem}
   .rolar{display:none}
@@ -1041,11 +1041,14 @@ function atualizaFios(t){
 }
 
 // layout: monograma à direita no desktop, centralizado em cima no celular
+let baseY = .15;
 function tamanho(){
   const w = hero.clientWidth, h = hero.clientHeight;
   renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix();
-  if (w < 860){ grupo.position.set(0, 2.5, 0); grupo.scale.setScalar(.46); }
-  else { grupo.position.set(w/h > 1.6 ? 3.5 : 2.9, .15, 0); grupo.scale.setScalar(1); }
+  const meia = Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.position.z; // meia altura visível em unidades 3D
+  if (w < 860){ const alvo = Math.min(260, innerHeight*.3), px = Math.min(190, innerHeight*.24);
+    baseY = (h/2 - alvo)/(h/2)*meia; grupo.scale.setScalar(px*meia/(3.3*h/2)); grupo.position.set(0, baseY, 0); }
+  else { baseY = .15; grupo.position.set(w/h > 1.6 ? 3.5 : 2.9, baseY, 0); grupo.scale.setScalar(1); }
 }
 addEventListener('resize', tamanho); tamanho();
 
@@ -1062,7 +1065,7 @@ function quadro(){
   rx += ((my*.35) - rx)*.05; ry += ((mx*.7) - ry)*.05;
   grupo.rotation.y = (reduz?0:Math.sin(t*.35)*.32) + ry + rol*1.4;
   grupo.rotation.x = (reduz?0:Math.sin(t*.27)*.06) + rx;
-  grupo.position.y += ((innerWidth<860?2.5:.15) + Math.sin(t*.8)*.08 + rol*1.2 - grupo.position.y)*.08;
+  grupo.position.y += (baseY + Math.sin(t*.8)*.08 + rol*1.2 - grupo.position.y)*.08;
   halo.material.opacity = .75 + Math.sin(t*1.2)*.2;
   luz1.position.x = Math.sin(t*.5)*6; luz1.position.y = 2+Math.cos(t*.4)*2;
   const p = pg.attributes.position.array;
