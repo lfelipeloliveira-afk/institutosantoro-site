@@ -14,6 +14,9 @@
 <meta property="og:title" content="Instituto Santoro · Transplante Capilar em Ipanema">
 <meta property="og:description" content="O tempo passa. Sua beleza continua. Transplante capilar com planejamento feito para o seu caso.">
 <meta property="og:image" content="https://institutosantoro.com.br/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Instituto Santoro · Transplante capilar em Ipanema">
+<meta property="og:site_name" content="Instituto Santoro">
 <meta property="og:url" content="https://institutosantoro.com.br/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="img/logo-horizontal.webp">
@@ -31,13 +34,13 @@
   "image":"https://institutosantoro.com.br/img/og.jpg",
   "logo":"https://institutosantoro.com.br/img/monograma.webp",
   "telephone":"+55 21 95913-6970",
-  "medicalSpecialty":["Dermatology","PlasticSurgery"],
   "availableService":[
     {"@type":"MedicalProcedure","name":"Transplante capilar FUE"},
     {"@type":"MedicalProcedure","name":"Blefaroplastia"},
     {"@type":"MedicalTherapy","name":"Terapias capilares"}
   ],
-  "address":{"@type":"PostalAddress","streetAddress":"Rua Farme de Amoedo, 106","addressLocality":"Rio de Janeiro","addressRegion":"RJ","addressCountry":"BR","areaServed":"Ipanema"},
+  "address":{"@type":"PostalAddress","streetAddress":"Rua Farme de Amoedo, 106","addressLocality":"Rio de Janeiro","addressRegion":"RJ","addressCountry":"BR"},
+  "areaServed":"Rio de Janeiro",
     "sameAs":["https://www.instagram.com/instituto.santoro/"]
 }
 </script>
@@ -244,14 +247,14 @@ body.menu-aberto .gaveta{opacity:1;visibility:visible}
   .galeria-linha{grid-template-columns:minmax(0,1fr)}
   .final-pares{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .final-pares .par figcaption{display:none}
-  .final-pares .par .tag{font-size:.45rem;padding:5px 6px;top:5px;left:5px}
+  .final-pares .par .tag{font-size:.55rem;padding:5px 6px;top:5px;left:5px}
   .tira .mini,.tira .mini img{height:120px}.tira .mini img{width:90px}
 }
 
 
 /* ---------- pop-up comparador ---------- */
 .par .fotos{cursor:zoom-in}
-.par .fotos::after{content:"Toque para comparar";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:500 .52rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(0,28,48,.75);padding:7px 11px;border-radius:99px;white-space:nowrap;opacity:.9;pointer-events:none}
+.par .fotos::after{content:"Toque para comparar";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:500 .62rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(0,28,48,.75);padding:7px 11px;border-radius:99px;white-space:nowrap;opacity:.9;pointer-events:none}
 .par .fotos{position:relative}
 .final-pares .par .fotos::after{display:none}
 .lb{position:fixed;inset:0;z-index:300;background:rgba(0,14,26,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .35s}
@@ -464,7 +467,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
   body{font-size:16px}
   .faixa{display:none}
   .hero{align-items:flex-end}
-  .hero .wrap{padding-top:min(300px,36vh);padding-bottom:90px}
+  .hero .wrap{padding-top:min(250px,30vh);padding-bottom:90px}
   .hero-provas{margin-top:44px}
   .hero-provas b{font-size:1.7rem}
   .rolar{display:none}
@@ -499,7 +502,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
   .letreiro span{font-size:1.3rem}
   .final{padding:100px 0}
   .legal{flex-direction:column}
-  .cookies{left:12px;right:12px;bottom:96px;max-width:none}
+  .cookies{left:0;right:0;bottom:0;max-width:none;border-radius:12px 12px 0 0;padding:12px 16px}.cookies p{font-size:.74rem;margin-bottom:8px}
   .brilho-cursor{display:none}
 }
 @media (max-width:560px){
@@ -548,18 +551,18 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
       <li><a href="#tratamentos">Tratamentos</a></li>
       <li><a href="#duvidas">Dúvidas</a></li>
     </ul>
-    <a href="#" class="btn btn-ouro js-zap" data-origem="menu"><svg><use href="#i-zap"/></svg>Agendar avaliação</a>
-    <button class="hamb" aria-label="Abrir menu"><i></i><i></i></button>
+    <a href="#" class="btn btn-ouro js-zap" data-origem="menu"><svg aria-hidden="true"><use href="#i-zap"/></svg>Agendar avaliação</a>
+    <button class="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><i></i><i></i></button>
   </div>
 </header>
-<nav class="gaveta" aria-label="Menu">
+<nav class="gaveta" id="gaveta" aria-label="Menu">
   <a href="#resultados"><span>01</span>Resultados</a>
-  <a href="#metodo"><span>02</span>Método</a>
-  <a href="#jornada"><span>03</span>Jornada</a>
-  <a href="#avaliacao"><span>04</span>Avaliação</a>
+  <a href="#espaco"><span>02</span>A clínica</a>
+  <a href="#metodo"><span>03</span>Método</a>
+  <a href="#jornada"><span>04</span>Jornada</a>
   <a href="#tratamentos"><span>05</span>Tratamentos</a>
   <a href="#duvidas"><span>06</span>Dúvidas</a>
-  <a href="#" class="btn btn-ouro js-zap" data-origem="gaveta"><svg><use href="#i-zap"/></svg>Falar no WhatsApp</a>
+  <a href="#" class="btn btn-ouro js-zap" data-origem="gaveta"><svg aria-hidden="true"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
 </nav>
 
 <main>
@@ -573,7 +576,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
       <h1><span class="l"><span>O tempo passa.</span></span><span class="l"><span><em class="ouro-txt">Sua beleza</em></span></span><span class="l"><span>continua.</span></span></h1>
       <p class="lead">Transplante capilar com técnica FUE, planejamento desenhado para o seu rosto e uma equipe médica que já realizou mais de 5.000 procedimentos. Tudo isso no coração de Ipanema.</p>
       <div class="ctas">
-        <a href="#" class="btn btn-ouro js-zap" data-origem="hero"><svg><use href="#i-zap"/></svg>Quero minha avaliação</a>
+        <a href="#" class="btn btn-ouro js-zap" data-origem="hero"><svg aria-hidden="true"><use href="#i-zap"/></svg>Quero minha avaliação</a>
         <a href="#resultados" class="btn btn-linha">Ver resultados<svg><use href="#i-seta"/></svg></a>
       </div>
       <div class="hero-provas">
@@ -606,14 +609,14 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
         <figure class="par "><div class="fotos"><div><img src="img/resultados/caso5-antes.webp" alt="Antes do transplante capilar, caso 5" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso5-depois.webp" alt="Depois do transplante capilar, caso 5" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Frente e topo</b><span>Volume onde o olhar vai primeiro</span></figcaption></figure>
         <figure class="par "><div class="fotos"><div><img src="img/resultados/caso6-antes.webp" alt="Antes do transplante capilar, caso 6" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso6-depois.webp" alt="Depois do transplante capilar, caso 6" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Topo / coroa</b><span>Rarefação no alto da cabeça</span></figcaption></figure>
         <figure class="par "><div class="fotos"><div><img src="img/resultados/caso7-antes.webp" alt="Antes do transplante capilar, caso 7" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso7-depois.webp" alt="Depois do transplante capilar, caso 7" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Calvície frontal</b><span>Linha desenhada antes, executada fio a fio</span></figcaption></figure>
-        <a href="#" class="par-cta js-zap" data-origem="galeria"><b>O próximo resultado <em>pode ser o seu.</em></b><span>Envie suas fotos e receba a avaliação do seu caso.</span><span class="btn btn-ouro"><svg><use href="#i-zap"/></svg>Quero avaliar</span></a>
+        <a href="#" class="par-cta js-zap" data-origem="galeria"><b>Qual é o plano <em>para o seu caso?</em></b><span>Envie suas fotos e agende a sua avaliação médica.</span><span class="btn btn-ouro"><svg aria-hidden="true"><use href="#i-zap"/></svg>Quero avaliar</span></a>
     </div>
     <div class="res-linha rv">
       <div class="res-linha-txt">
         <span class="eyebrow">A linha frontal em detalhe</span>
         <h3>O desenho é feito <em class="ouro-txt">antes</em> do procedimento.</h3>
         <p class="lead">O médico marca com você a nova linha, respeitando proporção e idade. Depois, cada fio é implantado no ângulo natural de crescimento.</p>
-        <a href="#" class="btn btn-ouro js-zap" data-origem="resultados"><svg><use href="#i-zap"/></svg>Quero um resultado assim</a>
+        <a href="#" class="btn btn-ouro js-zap" data-origem="resultados"><svg aria-hidden="true"><use href="#i-zap"/></svg>Quero avaliar o meu caso</a>
       </div>
       <div class="galeria-linha">
         <figure class="par largo"><div class="fotos"><div><img src="img/resultados/caso8-antes.webp" alt="Antes do transplante capilar, caso 8" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso8-depois.webp" alt="Depois do transplante capilar, caso 8" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Linha frontal</b><span>Desenho marcado no planejamento</span></figcaption></figure>
@@ -622,7 +625,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
         <figure class="par largo"><div class="fotos"><div><img src="img/resultados/caso11-antes.webp" alt="Antes do transplante capilar, caso 11" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso11-depois.webp" alt="Depois do transplante capilar, caso 11" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Têmporas</b><span>Entradas fechadas</span></figcaption></figure>
       </div>
     </div>
-    <p class="aviso">Resultados variam de pessoa para pessoa. Imagens publicadas com autorização dos pacientes, sem edição. O transplante é indicado principalmente para a calvície de padrão genético com área doadora suficiente; o resultado depende da extensão da calvície, da área doadora, do tipo de fio e dos cuidados no pós. Como em todo procedimento, podem ocorrer inchaço, crostas, foliculite e queda temporária dos fios, que são avaliados na consulta.</p>
+    <p class="aviso">Resultados variam de pessoa para pessoa. Imagens publicadas com autorização por escrito dos pacientes, sem retoque na área tratada. O transplante é indicado principalmente para a calvície de padrão genético com área doadora suficiente; o resultado depende da extensão da calvície, da área doadora, do tipo de fio e dos cuidados no pós. Como em todo procedimento, podem ocorrer inchaço, crostas, foliculite e queda temporária dos fios, que são avaliados na consulta.</p>
   </div>
 </section>
 
@@ -632,11 +635,11 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
     <div class="rv">
       <span class="eyebrow">Experiência que se vê</span>
       <div class="grande ouro-txt" style="margin-top:26px"><span id="contador">+0</span></div>
-      <p class="grande-sub">procedimentos de transplante capilar<br>realizados pela nossa equipe médica</p>
+      <p class="grande-sub">procedimentos de transplante capilar<br>ao longo da carreira dos médicos da nossa equipe</p>
     </div>
     <div class="selos rv d2">
       <div class="selo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20 4 6 9v10c0 9 6 15 14 17 8-2 14-8 14-17V9Z"/><path d="M20 14v12M14 20h12"/></svg><div><b>Centro cirúrgico</b><span>Estrutura própria para o procedimento, com protocolos de segurança.</span></div></div>
-      <div class="selo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 16 20 9l16 7-16 7Z"/><path d="M11 19v8c0 2 4 4 9 4s9-2 9-4v-8M36 16v9"/></svg><div><b>Médicos com pós-graduação</b><span>Equipe com formação específica em transplante capilar.</span></div></div>
+      <div class="selo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 16 20 9l16 7-16 7Z"/><path d="M11 19v8c0 2 4 4 9 4s9-2 9-4v-8M36 16v9"/></svg><div><b>Equipe médica dedicada</b><span>Equipe com formação específica em transplante capilar.</span></div></div>
       <div class="selo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m20 5 4.5 9.3 10.2 1.5-7.4 7.2 1.8 10.1L20 28.3l-9.1 4.8 1.8-10.1-7.4-7.2 10.2-1.5Z"/></svg><div><b>Atendimento reservado</b><span>Hora marcada, privacidade e uma equipe dedicada a você, em Ipanema.</span></div></div>
     </div>
   </div>
@@ -670,7 +673,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
     <div class="metodo-par rv"><figure class="par largo"><div class="fotos"><div><img src="img/resultados/caso8-antes.webp" alt="Antes do transplante capilar, caso 8" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso8-depois.webp" alt="Depois do transplante capilar, caso 8" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Planejamento na prática</b><span>A linha marcada antes vira resultado depois</span></figcaption></figure></div>
     <div class="difs">
       <article class="dif rv"><span class="n">01</span><h3>Diagnóstico com o médico</h3><p>Avaliação do couro cabeludo, da área doadora e da causa da queda. Só indicamos cirurgia quando ela faz sentido.</p></article>
-      <article class="dif rv d1"><span class="n">02</span><h3>Desenho do seu rosto</h3><p>A linha frontal é desenhada com você, respeitando proporção e idade, para um resultado que ninguém percebe que foi feito.</p></article>
+      <article class="dif rv d1"><span class="n">02</span><h3>Desenho do seu rosto</h3><p>A linha frontal é desenhada com você, respeitando proporção e idade, para buscar um resultado de aparência natural.</p></article>
       <article class="dif rv d2"><span class="n">03</span><h3>Técnica FUE</h3><p>Folículos retirados um a um, sem corte linear e sem pontos. Anestesia local e retorno rápido à rotina.</p></article>
       <article class="dif rv d3"><span class="n">04</span><h3>12 meses ao seu lado</h3><p>Pós-operatório acompanhado de perto, com protocolo de terapias capilares para fortalecer o resultado.</p></article>
     </div>
@@ -709,7 +712,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
 <section class="sec avaliacao" id="avaliacao">
   <div class="wrap">
     <div class="rv" style="max-width:780px">
-      <span class="eyebrow">Avaliação em 30 segundos</span>
+      <span class="eyebrow">Pré-triagem em 30 segundos</span>
       <h2 style="margin-top:22px">Conte como está o seu cabelo <em class="ouro-txt">hoje.</em></h2>
       <p class="lead" style="margin-top:22px">Duas perguntas e a nossa equipe já começa a conversa entendendo o seu caso.</p>
     </div>
@@ -739,7 +742,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
           <h3>A nossa equipe já vai saber <em class="ouro-txt">por onde começar.</em></h3>
           <div class="resumo" id="resumo"></div>
           <p>Toque no botão e a conversa abre no WhatsApp com o seu caso já descrito. Lá você envia suas fotos e escolhe o melhor horário.</p>
-          <a href="#" class="btn btn-ouro" id="quiz-zap"><svg><use href="#i-zap"/></svg>Enviar para a equipe</a><br>
+          <a href="#" class="btn btn-ouro" id="quiz-zap"><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar para a equipe</a><br>
           <button class="voltar" data-reinicia>refazer</button>
         </div>
       </div>
@@ -763,7 +766,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
     <div class="trats">
       <a href="#" class="trat rv js-zap" data-origem="trat-transplante" data-msg="Olá! Vim pelo site do Instituto Santoro e gostaria de mais informações sobre o transplante capilar.">
         <img src="img/enxertos.webp" alt="Implante de folículos durante o transplante capilar" loading="lazy">
-        <div class="c"><span class="eyebrow">Carro-chefe</span><h3>Transplante capilar FUE</h3><p>Para entradas, topo e calvície avançada. Fios da própria pessoa, implantados um a um, com desenho natural.</p><span class="mais">Quero saber mais<svg><use href="#i-seta"/></svg></span></div>
+        <div class="c"><span class="eyebrow">Especialidade</span><h3>Transplante capilar FUE</h3><p>Para entradas, topo e calvície avançada. Fios da própria pessoa, implantados um a um, com desenho natural.</p><span class="mais">Quero saber mais<svg><use href="#i-seta"/></svg></span></div>
       </a>
       <a href="#" class="trat sem-foto rv d1 js-zap" data-origem="trat-blefaro" data-msg="Olá! Vim pelo site do Instituto Santoro e gostaria de mais informações sobre a blefaroplastia.">
         <svg class="orn" viewBox="0 0 120 60" fill="none" stroke="#DDB661" stroke-width="1.1"><path d="M6 32C26 10 94 10 114 32 94 52 26 52 6 32Z"/><circle cx="60" cy="31" r="13"/><circle cx="60" cy="31" r="5" fill="#DDB661"/><path d="M14 22l-5-6M30 14l-3-7M60 10V2M90 14l3-7M106 22l5-6"/></svg>
@@ -784,7 +787,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
       <span class="eyebrow">Dúvidas frequentes</span>
       <h2 style="margin-top:22px">O que todo mundo <em class="ouro-txt">pergunta.</em></h2>
       <p class="lead" style="margin:22px 0 34px">Não achou a sua? A nossa equipe responde pelo WhatsApp.</p>
-      <a href="#" class="btn btn-linha js-zap" data-origem="faq"><svg><use href="#i-zap"/></svg>Perguntar no WhatsApp</a>
+      <a href="#" class="btn btn-linha js-zap" data-origem="faq"><svg aria-hidden="true"><use href="#i-zap"/></svg>Perguntar no WhatsApp</a>
     </div>
     <div class="rv d1">
       <details><summary>O transplante capilar dói?<i></i></summary><div class="resp">O procedimento é feito com anestesia local. A sensação mais comum é a da picada da anestesia no início; depois disso a maioria dos pacientes passa o dia confortável. No pós, o médico prescreve o que for necessário.</div></details>
@@ -806,10 +809,10 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
         <span class="eyebrow">Onde estamos</span>
         <h2>No coração <em class="ouro-txt">de Ipanema.</em></h2>
         <div class="dado"><svg><use href="#i-pin"/></svg><div><b>Endereço</b><a href="https://www.google.com/maps/search/?api=1&query=Rua+Farme+de+Amoedo+106+Ipanema+Rio+de+Janeiro" target="_blank" rel="noopener">Rua Farme de Amoedo, 106<br>Ipanema · Rio de Janeiro · RJ</a></div></div>
-        <div class="dado"><svg><use href="#i-zap"/></svg><div><b>WhatsApp</b><a href="#" class="js-zap" data-origem="local">(21) 95913-6970</a></div></div>
+        <div class="dado"><svg aria-hidden="true"><use href="#i-zap"/></svg><div><b>WhatsApp</b><a href="#" class="js-zap" data-origem="local">(21) 95913-6970</a></div></div>
         <div class="dado"><svg><use href="#i-relogio"/></svg><div><b>Atendimento</b><span>Com hora marcada. Avaliação presencial ou online.</span></div></div>
         <div class="dado"><svg><use href="#i-ig"/></svg><div><b>Instagram</b><a href="https://www.instagram.com/instituto.santoro/" target="_blank" rel="noopener">@instituto.santoro</a></div></div>
-        <div><a href="#" class="btn btn-ouro js-zap" data-origem="local-btn"><svg><use href="#i-zap"/></svg>Agendar visita</a></div>
+        <div><a href="#" class="btn btn-ouro js-zap" data-origem="local-btn"><svg aria-hidden="true"><use href="#i-zap"/></svg>Agendar visita</a></div>
       </div>
       <div class="mapa"><iframe title="Mapa: Rua Farme de Amoedo, 106, Ipanema" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Farme+de+Amoedo,+106+-+Ipanema,+Rio+de+Janeiro+-+RJ&z=16&output=embed"></iframe></div>
     </div>
@@ -822,7 +825,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
     <div class="final-pares"><figure class="par "><div class="fotos"><div><img src="img/resultados/caso4-antes.webp" alt="Antes do transplante capilar, caso 4" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso4-depois.webp" alt="Depois do transplante capilar, caso 4" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas</b><span></span></figcaption></figure><figure class="par "><div class="fotos"><div><img src="img/resultados/caso6-antes.webp" alt="Antes do transplante capilar, caso 6" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso6-depois.webp" alt="Depois do transplante capilar, caso 6" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Topo</b><span></span></figcaption></figure><figure class="par "><div class="fotos"><div><img src="img/resultados/caso2-antes.webp" alt="Antes do transplante capilar, caso 2" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso2-depois.webp" alt="Depois do transplante capilar, caso 2" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Frente</b><span></span></figcaption></figure></div>
     <h2>O próximo capítulo começa <em class="ouro-txt">com uma conversa.</em></h2>
     <p>Fale com a nossa equipe, envie suas fotos e descubra o que é possível para o seu caso.</p>
-    <a href="#" class="btn btn-ouro js-zap" data-origem="final"><svg><use href="#i-zap"/></svg>Falar com o Instituto Santoro</a>
+    <a href="#" class="btn btn-ouro js-zap" data-origem="final"><svg aria-hidden="true"><use href="#i-zap"/></svg>Falar com o Instituto Santoro</a>
   </div>
 </section>
 </main>
@@ -846,8 +849,8 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
 </footer>
 
 <a href="#" class="zap js-zap" data-origem="flutuante" aria-label="Falar no WhatsApp">
-  <span class="balao">Fale com a nossa equipe<small>Respondemos em minutos</small></span>
-  <span class="bola"><svg><use href="#i-zap"/></svg></span>
+  <span class="balao">Fale com a nossa equipe<small>Atendimento pelo WhatsApp</small></span>
+  <span class="bola"><svg aria-hidden="true"><use href="#i-zap"/></svg></span>
 </a>
 
 <div class="cookies" id="cookies" role="dialog" aria-label="Cookies">
@@ -883,7 +886,7 @@ window.SANTORO = {
     <p class="lb-dica">Arraste a barra para comparar</p>
     <button class="lb-nav ant" id="lb-ant" aria-label="Caso anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="lb-nav prox" id="lb-prox" aria-label="Próximo caso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
-    <a href="#" class="btn btn-ouro js-zap lb-cta" data-origem="comparador"><svg><use href="#i-zap"/></svg>Quero avaliar o meu caso</a>
+    <a href="#" class="btn btn-ouro js-zap lb-cta" data-origem="comparador"><svg aria-hidden="true"><use href="#i-zap"/></svg>Quero avaliar o meu caso</a>
   </div>
 </div>
 <script>
@@ -937,7 +940,7 @@ window.SANTORO = {
   /* consentimento (LGPD) */
   const ck = localStorage.getItem('santoro_ck');
   if (ck === 'sim') T.carregar();
-  else if (!ck) setTimeout(()=>$('#cookies').classList.add('on'), 2200);
+  else if (!ck) addEventListener('scroll',()=>$('#cookies').classList.add('on'),{once:true,passive:true});
   $$('#cookies [data-ck]').forEach(b=>b.addEventListener('click',()=>{
     localStorage.setItem('santoro_ck', b.dataset.ck); $('#cookies').classList.remove('on');
     if (b.dataset.ck==='sim') T.carregar();
@@ -953,7 +956,7 @@ window.SANTORO = {
 
   /* ---------- preloader + entrada ---------- */
   function abrir(){ $('#pre').classList.add('sai'); document.body.classList.add('pronto'); }
-  window.addEventListener('load',()=>setTimeout(abrir,350)); setTimeout(abrir,3200);
+  window.addEventListener('load',()=>setTimeout(abrir,350)); setTimeout(abrir,1200);
 
   /* ---------- topo ---------- */
   const topo=$('#topo'); let pass75=false;
@@ -961,8 +964,8 @@ window.SANTORO = {
     topo.classList.toggle('solido', scrollY>40);
     if(!pass75 && (scrollY+innerHeight)/document.body.scrollHeight>.75){ pass75=true; T.evento('rolagem'); }
   },{passive:true});
-  $('.hamb').addEventListener('click',()=>document.body.classList.toggle('menu-aberto'));
-  $$('.gaveta a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-aberto')));
+  $('.hamb').addEventListener('click',()=>{ const ab=document.body.classList.toggle('menu-aberto'); $('.hamb').setAttribute('aria-expanded',ab); });
+  $$('.gaveta a').forEach(a=>a.addEventListener('click',()=>{ document.body.classList.remove('menu-aberto'); $('.hamb').setAttribute('aria-expanded','false'); }));
 
   /* ---------- revelar ao rolar ---------- */
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }),{threshold:.14, rootMargin:'0px 0px -6% 0px'});
@@ -1054,7 +1057,7 @@ window.SANTORO = {
 </script>
 
 <!-- ============ CENA 3D (Three.js) ============ -->
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -1155,7 +1158,7 @@ function tamanho(){
   const w = hero.clientWidth, h = hero.clientHeight;
   renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix();
   const meia = Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.position.z; // meia altura visível em unidades 3D
-  if (w < 860){ const alvo = Math.min(225, innerHeight*.27), px = Math.min(190, innerHeight*.24);
+  if (w < 860){ const alvo = Math.min(190, innerHeight*.2), px = Math.min(150, innerHeight*.19);
     baseY = (h/2 - alvo)/(h/2)*meia; grupo.scale.setScalar(px*meia/(3.3*h/2)); grupo.position.set(0, baseY, 0); }
   else { baseY = .15; grupo.position.set(w/h > 1.6 ? 3.5 : 2.9, baseY, 0); grupo.scale.setScalar(1); }
 }
