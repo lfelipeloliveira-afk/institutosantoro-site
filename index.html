@@ -257,16 +257,16 @@ body.menu-aberto .gaveta{opacity:1;visibility:visible}
 .lb{position:fixed;inset:0;z-index:300;background:rgba(0,14,26,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .35s}
 .lb[hidden]{display:none}
 .lb.on{opacity:1}
-.lb-caixa{position:relative;width:min(620px,100%);display:flex;flex-direction:column;align-items:center;gap:14px;transform:scale(.96);transition:transform .45s var(--ease)}
+.lb-caixa{position:relative;width:auto;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;transform:scale(.96);transition:transform .45s var(--ease)}
 .lb.on .lb-caixa{transform:none}
-.lb-topo{width:100%;display:flex;align-items:center;gap:14px}
+.lb-topo{width:100%;min-width:min(340px,90vw);display:flex;align-items:center;gap:14px}
 .lb-topo div{flex:1;display:flex;flex-direction:column;gap:2px}
 .lb-topo b{font:500 1.4rem/1.1 var(--serif);color:#fff}
 .lb-topo span{font-size:.82rem;color:var(--mudo)}
 .lb-cont{font:500 .7rem var(--sans);letter-spacing:.2em;color:var(--ouro)!important}
 .lb-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:transparent;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
-.lb-comp{position:relative;width:100%;max-height:68vh;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#0b0b0b;box-shadow:0 0 0 1px rgba(240,212,144,.4),0 40px 90px -30px #000;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
-.lb-comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none}
+.lb-comp{position:relative;width:340px;height:460px;border-radius:10px;overflow:hidden;background:#0b0b0b;box-shadow:0 0 0 1px rgba(240,212,144,.4),0 40px 90px -30px #000;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.lb-comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;image-rendering:auto}
 #lb-a{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .lb-barra{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--gold-grad);box-shadow:0 0 18px rgba(240,212,144,.6)}
 .lb-pega{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--gold-grad);color:#1A1205;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
@@ -279,7 +279,6 @@ body.menu-aberto .gaveta{opacity:1;visibility:visible}
 .lb-nav:hover,.lb-x:hover{border-color:var(--ouro);color:var(--ouro2)}
 @media (max-width:860px){
   .lb{padding:12px}
-  .lb-comp{max-height:62vh}
   .lb-nav{top:auto;bottom:4px;width:44px;height:44px}
   .lb-nav.ant{left:0}.lb-nav.prox{right:0}
   .lb-cta{padding:14px 18px;font-size:.62rem}
@@ -987,12 +986,18 @@ window.SANTORO = {
     fotos.addEventListener('click',abrir); fotos.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' ') abrir(e); });
   });
   let atual=0, ultimoFoco=null;
+  function caber(){
+    const r=(imA.naturalWidth||3)/(imA.naturalHeight||4), movel=innerWidth<860;
+    const maxW=Math.min(innerWidth-(movel?24:200), r>1?760:520), maxH=innerHeight-(movel?230:250);
+    let w=maxW, h=w/r; if(h>maxH){ h=maxH; w=h*r; }
+    comp.style.width=Math.round(w)+'px'; comp.style.height=Math.round(h)+'px';
+  }
+  addEventListener('resize',()=>{ if(!lb.hidden) caber(); });
   function pos(p){ comp.style.setProperty('--p',Math.max(0,Math.min(100,p))+'%'); }
   function mostrar(i){
     atual=(i+casos.length)%casos.length; const c=casos[atual];
     imA.src=c.a; imD.src=c.d; $('#lb-tit').textContent=c.t||'Resultado'; $('#lb-sub').textContent=c.s; $('#lb-cont').textContent=(atual+1)+' / '+casos.length;
-    const ajusta=()=>{ if(imA.naturalWidth) comp.style.aspectRatio=imA.naturalWidth+'/'+imA.naturalHeight; };
-    imA.complete?ajusta():imA.onload=ajusta;
+    imA.complete&&imA.naturalWidth?caber():imA.onload=caber;
     pos(50);
     if(lb.hidden){ ultimoFoco=document.activeElement; lb.hidden=false; document.documentElement.style.overflow='hidden'; requestAnimationFrame(()=>lb.classList.add('on')); $('#lb-x').focus(); demo(); }
     if(!vistos.has(atual)){ vistos.add(atual); T.evento('ver',{content_name:'comparador_caso_'+(atual+1)}); }
