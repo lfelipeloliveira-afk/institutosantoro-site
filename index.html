@@ -512,7 +512,8 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
   .hero .eyebrow{font-size:.62rem;letter-spacing:.3em}
   .cookies{padding:16px 18px}.cookies p{margin-bottom:12px;font-size:.8rem}
   .casos{grid-template-columns:repeat(7,64px);overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-  .jorn-fixo{display:none}
+  .jorn-fixo{display:block;position:sticky;top:72px;z-index:3;aspect-ratio:16/10;margin-bottom:28px}
+  .jorn-fixo .cap{left:12px;bottom:12px;font-size:.58rem;padding:8px 12px}
   .etapa{padding-bottom:56px}
   .etapa .foto-m{display:block;margin-top:22px;border-radius:6px;aspect-ratio:16/11;object-fit:cover;width:100%;box-shadow:0 0 0 1px var(--linha)}
   .trats{grid-template-columns:1fr}
@@ -624,7 +625,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
   <a href="#resultados" class="rolar" aria-label="Rolar para resultados"><i></i>ROLE</a>
 </section>
 
-<a href="#resultados" class="tira" aria-label="Ver resultados"><div class="trilho"><div class="mini"><img src="img/resultados/caso1-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso1-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso2-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso2-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso3-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso3-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso4-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso4-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso5-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso5-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso6-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso6-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso7-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso7-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso1-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso1-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso2-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso2-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso3-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso3-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso4-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso4-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso5-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso5-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso6-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso6-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso7-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso7-depois.webp" alt="" loading="lazy"></div></div><span class="tira-rot">Resultados reais · arraste ou toque para ver</span></a>
+<a href="#resultados" class="tira" aria-label="Ver resultados"><div class="trilho"><div class="mini"><img src="img/resultados/caso1-antes.webp" alt=""><img src="img/resultados/caso1-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso2-antes.webp" alt=""><img src="img/resultados/caso2-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso3-antes.webp" alt=""><img src="img/resultados/caso3-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso4-antes.webp" alt=""><img src="img/resultados/caso4-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso5-antes.webp" alt=""><img src="img/resultados/caso5-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso6-antes.webp" alt=""><img src="img/resultados/caso6-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso7-antes.webp" alt=""><img src="img/resultados/caso7-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso1-antes.webp" alt=""><img src="img/resultados/caso1-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso2-antes.webp" alt=""><img src="img/resultados/caso2-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso3-antes.webp" alt=""><img src="img/resultados/caso3-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso4-antes.webp" alt=""><img src="img/resultados/caso4-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso5-antes.webp" alt=""><img src="img/resultados/caso5-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso6-antes.webp" alt=""><img src="img/resultados/caso6-depois.webp" alt=""></div><div class="mini"><img src="img/resultados/caso7-antes.webp" alt=""><img src="img/resultados/caso7-depois.webp" alt=""></div></div><span class="tira-rot">Resultados reais · arraste ou toque para ver</span></a>
 
 <!-- ============ PADRÃO SANTORO (PUV) ============ -->
 <section class="sec padrao" id="padrao">
@@ -676,13 +677,13 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
       <p class="lead rv d1">Pacientes da nossa equipe médica, fotografados antes do procedimento e após o período de crescimento dos fios, que se consolida entre 8 e 12 meses. Cada caso teve um planejamento próprio.</p>
     </div>
     <div class="galeria rv" id="galeria">
-        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso1-antes.webp" alt="Antes do transplante capilar, caso 1" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso1-depois.webp" alt="Depois do transplante capilar, caso 1" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas e frente</b><span>Linha frontal reconstruída</span></figcaption></figure>
-        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso2-antes.webp" alt="Antes do transplante capilar, caso 2" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso2-depois.webp" alt="Depois do transplante capilar, caso 2" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas</b><span>Frente redesenhada com densidade</span></figcaption></figure>
-        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso3-antes.webp" alt="Antes do transplante capilar, caso 3" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso3-depois.webp" alt="Depois do transplante capilar, caso 3" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Calvície avançada</b><span>Cobertura completa da frente</span></figcaption></figure>
-        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso4-antes.webp" alt="Antes do transplante capilar, caso 4" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso4-depois.webp" alt="Depois do transplante capilar, caso 4" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas</b><span>Moldura do rosto de volta</span></figcaption></figure>
-        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso5-antes.webp" alt="Antes do transplante capilar, caso 5" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso5-depois.webp" alt="Depois do transplante capilar, caso 5" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Frente e topo</b><span>Volume onde o olhar vai primeiro</span></figcaption></figure>
-        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso6-antes.webp" alt="Antes do transplante capilar, caso 6" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso6-depois.webp" alt="Depois do transplante capilar, caso 6" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Topo / coroa</b><span>Rarefação no alto da cabeça</span></figcaption></figure>
-        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso7-antes.webp" alt="Antes do transplante capilar, caso 7" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso7-depois.webp" alt="Depois do transplante capilar, caso 7" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Calvície frontal</b><span>Linha desenhada antes, executada fio a fio</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso1-antes.webp" alt="Antes do transplante capilar, caso 1"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso1-depois.webp" alt="Depois do transplante capilar, caso 1"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas e frente</b><span>Linha frontal reconstruída</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso2-antes.webp" alt="Antes do transplante capilar, caso 2"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso2-depois.webp" alt="Depois do transplante capilar, caso 2"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas</b><span>Frente redesenhada com densidade</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso3-antes.webp" alt="Antes do transplante capilar, caso 3"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso3-depois.webp" alt="Depois do transplante capilar, caso 3"><span class="tag d">Depois</span></div></div><figcaption><b>Calvície avançada</b><span>Cobertura completa da frente</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso4-antes.webp" alt="Antes do transplante capilar, caso 4"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso4-depois.webp" alt="Depois do transplante capilar, caso 4"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas</b><span>Moldura do rosto de volta</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso5-antes.webp" alt="Antes do transplante capilar, caso 5"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso5-depois.webp" alt="Depois do transplante capilar, caso 5"><span class="tag d">Depois</span></div></div><figcaption><b>Frente e topo</b><span>Volume onde o olhar vai primeiro</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso6-antes.webp" alt="Antes do transplante capilar, caso 6"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso6-depois.webp" alt="Depois do transplante capilar, caso 6"><span class="tag d">Depois</span></div></div><figcaption><b>Topo / coroa</b><span>Rarefação no alto da cabeça</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso7-antes.webp" alt="Antes do transplante capilar, caso 7"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso7-depois.webp" alt="Depois do transplante capilar, caso 7"><span class="tag d">Depois</span></div></div><figcaption><b>Calvície frontal</b><span>Linha desenhada antes, executada fio a fio</span></figcaption></figure>
         <a href="#" class="par-cta js-zap" data-origem="galeria"><b>Qual é o plano <em>para o seu caso?</em></b><span>Envie suas fotos e agende a sua avaliação médica.</span><span class="btn btn-ouro"><svg aria-hidden="true"><use href="#i-zap"/></svg>Quero avaliar</span></a>
     </div>
     <div class="res-linha rv">
@@ -764,10 +765,10 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
     <div class="jorn-grid">
       <div class="jorn-fixo" id="jorn-fixo">
         <img src="img/clinica/recepcao.webp" alt="Recepção do Instituto Santoro" class="on" data-i="0">
-        <img src="img/cirurgia.webp" alt="Médica da equipe durante o transplante capilar" data-i="1" loading="lazy">
-        <img src="img/dia1.webp" alt="Couro cabeludo no dia seguinte ao transplante" data-i="2" loading="lazy">
-        <img src="img/dia14.webp" alt="Couro cabeludo 14 dias após o transplante" data-i="3" loading="lazy">
-        <img src="img/mes4.webp" alt="Crescimento dos fios 4 meses após o transplante" data-i="4" loading="lazy">
+        <img src="img/cirurgia.webp" alt="Médica da equipe durante o transplante capilar" data-i="1">
+        <img src="img/dia1.webp" alt="Couro cabeludo no dia seguinte ao transplante" data-i="2">
+        <img src="img/dia14.webp" alt="Couro cabeludo 14 dias após o transplante" data-i="3">
+        <img src="img/mes4.webp" alt="Crescimento dos fios 4 meses após o transplante" data-i="4">
         <span class="cap" id="jorn-cap">Avaliação</span>
       </div>
       <div class="etapas" id="etapas">
@@ -927,10 +928,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
   <span class="bola"><svg aria-hidden="true"><use href="#i-zap"/></svg></span>
 </a>
 
-<div class="cookies" id="cookies" role="dialog" aria-label="Cookies">
-  <p>Usamos cookies para medir visitas e melhorar a sua experiência, conforme a LGPD.</p>
-  <div class="bts"><button class="btn btn-ouro" data-ck="sim">Aceitar</button><button class="btn btn-linha" data-ck="nao">Só essenciais</button></div>
-</div>
+
 
 <script>
 /* =====================================================================
@@ -1011,14 +1009,8 @@ window.SANTORO = {
   };
   window.SantoroTrack = T;
 
-  /* consentimento (LGPD) */
-  const ck = localStorage.getItem('santoro_ck');
-  if (ck === 'sim') T.carregar();
-  else if (!ck) addEventListener('scroll',()=>$('#cookies').classList.add('on'),{once:true,passive:true});
-  $$('#cookies [data-ck]').forEach(b=>b.addEventListener('click',()=>{
-    localStorage.setItem('santoro_ck', b.dataset.ck); $('#cookies').classList.remove('on');
-    if (b.dataset.ck==='sim') T.carregar();
-  }));
+  /* tags de medição carregam direto (aviso de cookies removido a pedido do LF) */
+  T.carregar();
 
   /* ---------- WhatsApp ---------- */
   function linkZap(msg){ return 'https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(msg||C.mensagem); }
