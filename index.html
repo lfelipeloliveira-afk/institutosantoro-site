@@ -1162,7 +1162,7 @@ function tamanho(){
     baseY = (h/2 - alvo)/(h/2)*meia; grupo.scale.setScalar(px*meia/(3.3*h/2)); grupo.position.set(0, baseY, 0); }
   else { baseY = .15; grupo.position.set(w/h > 1.6 ? 3.5 : 2.9, baseY, 0); grupo.scale.setScalar(1); }
 }
-addEventListener('resize', tamanho); tamanho();
+addEventListener('resize', tamanho); tamanho(); new ResizeObserver(()=>tamanho()).observe(hero);
 
 let mx=0, my=0, rx=0, ry=0;
 addEventListener('pointermove', e => { mx = e.clientX/innerWidth-.5; my = e.clientY/innerHeight-.5; }, { passive:true });
