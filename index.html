@@ -198,6 +198,56 @@ body.menu-aberto .gaveta{opacity:1;visibility:visible}
 .res-txt li::before{content:"";flex:none;width:7px;height:7px;margin-top:10px;transform:rotate(45deg);background:var(--ouro)}
 .aviso{font:italic 400 .98rem/1.5 var(--serif);color:var(--mudo);margin-top:22px}
 
+
+/* ---------- pares antes/depois ---------- */
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.par-cta{border-radius:8px;box-shadow:0 0 0 1px var(--linha);background:radial-gradient(400px 300px at 50% 0%,rgba(221,182,97,.18),transparent 70%),var(--marinho2);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding:30px 26px;text-decoration:none}
+.par-cta b{font:500 1.7rem/1.1 var(--serif);color:#fff}
+.par-cta b em{color:var(--ouro2)}
+.par-cta span{font-size:.9rem;color:var(--mudo)}
+.par-cta .btn{padding:14px 20px;font-size:.66rem}
+@media (max-width:860px){.par-cta{flex:0 0 84%;scroll-snap-align:center}}
+.par{margin:0;border-radius:8px;overflow:hidden;background:var(--abismo);box-shadow:0 0 0 1px var(--linha),0 30px 60px -30px rgba(0,0,0,.6);transition:transform .6s var(--ease),box-shadow .6s}
+.par:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(240,212,144,.5),0 40px 80px -30px rgba(0,0,0,.7)}
+.par .fotos{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--ouro)}
+.par .fotos div{position:relative;aspect-ratio:3/4;overflow:hidden;background:#0b0b0b}
+.par.largo .fotos div{aspect-ratio:16/10}
+.par img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;transition:transform 1.4s var(--ease)}
+.par:hover img{transform:scale(1.04)}
+.par .tag{position:absolute;top:10px;left:10px;font:500 .56rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;padding:7px 10px;border-radius:99px}
+.par .tag.a{background:rgba(0,28,48,.78);color:#fff}
+.par .tag.d{background:var(--gold-grad);color:#1A1205}
+.par figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px}
+.par figcaption b{font:500 1.15rem/1.2 var(--serif);color:#fff}
+.par figcaption span{font-size:.8rem;color:var(--mudo)}
+.par figcaption span:empty{display:none}
+.res-linha{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,70px);align-items:center;margin-top:clamp(60px,8vw,100px)}
+.res-linha h3{font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.1;margin:18px 0}
+.res-linha .lead{margin-bottom:30px}
+.galeria-linha{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.metodo-par{max-width:620px;margin:56px 0 0}
+.final-pares{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:14px;justify-content:center;margin:0 auto 54px}
+.final-pares .par figcaption{padding:10px 12px}
+.final-pares .par figcaption b{font-size:1rem}
+/* tira rolando */
+.tira{display:block;position:relative;overflow:hidden;border-block:1px solid var(--linha);background:var(--abismo);padding:18px 0 46px;text-decoration:none}
+.tira .trilho{display:flex;gap:14px;width:max-content;animation:corre 60s linear infinite}
+.tira:hover .trilho{animation-play-state:paused}
+.tira .mini{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--ouro);border-radius:6px;overflow:hidden;height:150px}
+.tira .mini img{height:150px;width:112px;object-fit:cover;object-position:50% 0}
+.tira-rot{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:500 .62rem var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--ouro);white-space:nowrap}
+@media (max-width:1080px){.galeria{grid-template-columns:repeat(2,1fr)}.res-linha{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-4vw;padding:0 4vw 10px;scrollbar-width:none}
+  .galeria::-webkit-scrollbar{display:none}
+  .galeria .par{flex:0 0 84%;scroll-snap-align:center}
+  .galeria-linha{grid-template-columns:minmax(0,1fr)}
+  .final-pares{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .final-pares .par figcaption{display:none}
+  .final-pares .par .tag{font-size:.45rem;padding:5px 6px;top:5px;left:5px}
+  .tira .mini,.tira .mini img{height:120px}.tira .mini img{width:90px}
+}
+
 /* ---------- números ---------- */
 .numeros{background:var(--abismo);border-block:1px solid var(--linha);overflow:hidden}
 .numeros .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
@@ -499,10 +549,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
   <a href="#resultados" class="rolar" aria-label="Rolar para resultados"><i></i>ROLE</a>
 </section>
 
-<div class="letreiro" aria-hidden="true"><div class="trilho">
-  <span>Transplante capilar FUE</span><span>Planejamento individual</span><span>Linha frontal natural</span><span>Centro cirúrgico</span><span>Ipanema · Rio de Janeiro</span><span>Acompanhamento de 12 meses</span>
-  <span>Transplante capilar FUE</span><span>Planejamento individual</span><span>Linha frontal natural</span><span>Centro cirúrgico</span><span>Ipanema · Rio de Janeiro</span><span>Acompanhamento de 12 meses</span>
-</div></div>
+<a href="#resultados" class="tira" aria-label="Ver resultados"><div class="trilho"><div class="mini"><img src="img/resultados/caso1-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso1-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso2-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso2-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso3-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso3-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso4-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso4-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso5-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso5-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso6-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso6-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso7-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso7-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso1-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso1-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso2-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso2-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso3-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso3-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso4-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso4-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso5-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso5-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso6-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso6-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso7-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso7-depois.webp" alt="" loading="lazy"></div></div><span class="tira-rot">Resultados reais · arraste ou toque para ver</span></a>
 
 <!-- ============ RESULTADOS ============ -->
 <section class="sec resultados" id="resultados">
@@ -510,35 +557,35 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
     <div class="res-topo">
       <div class="rv">
         <span class="eyebrow">Resultados reais</span>
-        <h2 style="margin-top:22px">Arraste e veja<br><em class="ouro-txt">a transformação.</em></h2>
+        <h2 style="margin-top:22px">O antes e o depois<br><em class="ouro-txt">de quem confiou.</em></h2>
       </div>
       <p class="lead rv d1">Pacientes da nossa equipe médica, fotografados antes do procedimento e após o período de crescimento dos fios, que se consolida entre 8 e 12 meses. Cada caso teve um planejamento próprio.</p>
     </div>
-    <div class="res-grid">
-      <div class="rv">
-        <div class="comparador" id="comparador" style="--p:50%">
-          <img class="depois" src="img/resultados/caso1-depois.webp" alt="Depois do transplante capilar" width="383" height="632">
-          <img class="antes" src="img/resultados/caso1-antes.webp" alt="Antes do transplante capilar" width="383" height="632">
-          <span class="tag a">Antes</span><span class="tag d">Depois</span>
-          <div class="divisor"></div>
-          <div class="alca"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-          <span class="dica">← arraste →</span>
-        </div>
-        <div class="casos" id="casos"></div>
-      </div>
-      <div class="res-txt rv d2">
-        <span class="num" id="caso-num">CASO 01 / 07</span>
-        <h3 id="caso-titulo">Linha frontal reconstruída, com desenho natural.</h3>
-        <p class="lead" id="caso-desc">O planejamento começa pelo rosto: proporção, idade e o que vai continuar harmônico com o passar dos anos. Não é só preencher área.</p>
-        <ul>
-          <li>Desenho da linha frontal feito pelo médico, junto com você</li>
-          <li>Fios implantados um a um, no ângulo natural do crescimento</li>
-          <li>Área doadora preservada para o futuro</li>
-        </ul>
+    <div class="galeria rv" id="galeria">
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso1-antes.webp" alt="Antes do transplante capilar, caso 1" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso1-depois.webp" alt="Depois do transplante capilar, caso 1" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas e frente</b><span>Linha frontal reconstruída</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso2-antes.webp" alt="Antes do transplante capilar, caso 2" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso2-depois.webp" alt="Depois do transplante capilar, caso 2" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas</b><span>Frente redesenhada com densidade</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso3-antes.webp" alt="Antes do transplante capilar, caso 3" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso3-depois.webp" alt="Depois do transplante capilar, caso 3" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Calvície avançada</b><span>Cobertura completa da frente</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso4-antes.webp" alt="Antes do transplante capilar, caso 4" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso4-depois.webp" alt="Depois do transplante capilar, caso 4" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas</b><span>Moldura do rosto de volta</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso5-antes.webp" alt="Antes do transplante capilar, caso 5" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso5-depois.webp" alt="Depois do transplante capilar, caso 5" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Frente e topo</b><span>Volume onde o olhar vai primeiro</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso6-antes.webp" alt="Antes do transplante capilar, caso 6" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso6-depois.webp" alt="Depois do transplante capilar, caso 6" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Topo / coroa</b><span>Rarefação no alto da cabeça</span></figcaption></figure>
+        <figure class="par "><div class="fotos"><div><img src="img/resultados/caso7-antes.webp" alt="Antes do transplante capilar, caso 7" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso7-depois.webp" alt="Depois do transplante capilar, caso 7" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Calvície frontal</b><span>Linha desenhada antes, executada fio a fio</span></figcaption></figure>
+        <a href="#" class="par-cta js-zap" data-origem="galeria"><b>O próximo resultado <em>pode ser o seu.</em></b><span>Envie suas fotos e receba a avaliação do seu caso.</span><span class="btn btn-ouro"><svg><use href="#i-zap"/></svg>Quero avaliar</span></a>
+    </div>
+    <div class="res-linha rv">
+      <div class="res-linha-txt">
+        <span class="eyebrow">A linha frontal em detalhe</span>
+        <h3>O desenho é feito <em class="ouro-txt">antes</em> do procedimento.</h3>
+        <p class="lead">O médico marca com você a nova linha, respeitando proporção e idade. Depois, cada fio é implantado no ângulo natural de crescimento.</p>
         <a href="#" class="btn btn-ouro js-zap" data-origem="resultados"><svg><use href="#i-zap"/></svg>Quero um resultado assim</a>
-        <p class="aviso">Resultados variam de pessoa para pessoa. Imagens publicadas com autorização dos pacientes, sem edição. O transplante é indicado principalmente para a calvície de padrão genético com área doadora suficiente; o resultado depende da extensão da calvície, da área doadora, do tipo de fio e dos cuidados no pós. Como em todo procedimento, podem ocorrer inchaço, crostas, foliculite e queda temporária dos fios, que são avaliados na consulta.</p>
+      </div>
+      <div class="galeria-linha">
+        <figure class="par largo"><div class="fotos"><div><img src="img/resultados/caso8-antes.webp" alt="Antes do transplante capilar, caso 8" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso8-depois.webp" alt="Depois do transplante capilar, caso 8" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Linha frontal</b><span>Desenho marcado no planejamento</span></figcaption></figure>
+        <figure class="par largo"><div class="fotos"><div><img src="img/resultados/caso9-antes.webp" alt="Antes do transplante capilar, caso 9" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso9-depois.webp" alt="Depois do transplante capilar, caso 9" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas</b><span>Ângulo natural de crescimento</span></figcaption></figure>
+        <figure class="par largo"><div class="fotos"><div><img src="img/resultados/caso10-antes.webp" alt="Antes do transplante capilar, caso 10" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso10-depois.webp" alt="Depois do transplante capilar, caso 10" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Linha frontal</b><span>Densidade na frente</span></figcaption></figure>
+        <figure class="par largo"><div class="fotos"><div><img src="img/resultados/caso11-antes.webp" alt="Antes do transplante capilar, caso 11" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso11-depois.webp" alt="Depois do transplante capilar, caso 11" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Têmporas</b><span>Entradas fechadas</span></figcaption></figure>
       </div>
     </div>
+    <p class="aviso">Resultados variam de pessoa para pessoa. Imagens publicadas com autorização dos pacientes, sem edição. O transplante é indicado principalmente para a calvície de padrão genético com área doadora suficiente; o resultado depende da extensão da calvície, da área doadora, do tipo de fio e dos cuidados no pós. Como em todo procedimento, podem ocorrer inchaço, crostas, foliculite e queda temporária dos fios, que são avaliados na consulta.</p>
   </div>
 </section>
 
@@ -583,6 +630,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
       <h2 style="margin-top:22px">Planejamento feito <em class="ouro-txt">para o seu caso.</em></h2>
       <p class="lead" style="margin-top:22px">Ninguém tem a mesma calvície, o mesmo rosto ou a mesma expectativa. Por isso o seu transplante começa muito antes da cirurgia.</p>
     </div>
+    <div class="metodo-par rv"><figure class="par largo"><div class="fotos"><div><img src="img/resultados/caso8-antes.webp" alt="Antes do transplante capilar, caso 8" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso8-depois.webp" alt="Depois do transplante capilar, caso 8" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Planejamento na prática</b><span>A linha marcada antes vira resultado depois</span></figcaption></figure></div>
     <div class="difs">
       <article class="dif rv"><span class="n">01</span><h3>Diagnóstico com o médico</h3><p>Avaliação do couro cabeludo, da área doadora e da causa da queda. Só indicamos cirurgia quando ela faz sentido.</p></article>
       <article class="dif rv d1"><span class="n">02</span><h3>Desenho do seu rosto</h3><p>A linha frontal é desenhada com você, respeitando proporção e idade, para um resultado que ninguém percebe que foi feito.</p></article>
@@ -734,7 +782,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
 <!-- ============ CTA FINAL ============ -->
 <section class="final">
   <div class="wrap rv">
-    <img class="mono" src="img/monograma.webp" alt="" width="96" height="96">
+    <div class="final-pares"><figure class="par "><div class="fotos"><div><img src="img/resultados/caso4-antes.webp" alt="Antes do transplante capilar, caso 4" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso4-depois.webp" alt="Depois do transplante capilar, caso 4" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Entradas</b><span></span></figcaption></figure><figure class="par "><div class="fotos"><div><img src="img/resultados/caso6-antes.webp" alt="Antes do transplante capilar, caso 6" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso6-depois.webp" alt="Depois do transplante capilar, caso 6" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Topo</b><span></span></figcaption></figure><figure class="par "><div class="fotos"><div><img src="img/resultados/caso2-antes.webp" alt="Antes do transplante capilar, caso 2" loading="lazy"><span class="tag a">Antes</span></div><div><img src="img/resultados/caso2-depois.webp" alt="Depois do transplante capilar, caso 2" loading="lazy"><span class="tag d">Depois</span></div></div><figcaption><b>Frente</b><span></span></figcaption></figure></div>
     <h2>O próximo capítulo começa <em class="ouro-txt">com uma conversa.</em></h2>
     <p>Fale com a nossa equipe, envie suas fotos e descubra o que é possível para o seu caso.</p>
     <a href="#" class="btn btn-ouro js-zap" data-origem="final"><svg><use href="#i-zap"/></svg>Falar com o Instituto Santoro</a>
@@ -870,44 +918,9 @@ window.SANTORO = {
   // fotos do espaço: zoom suave ao aparecer
   $$('.bento figure').forEach(el=>io.observe(el));
 
-  /* ---------- antes e depois ---------- */
-  const casos=[
-    {t:'Linha frontal reconstruída, com desenho natural.', d:'O planejamento começa pelo rosto: proporção, idade e o que vai continuar harmônico com o passar dos anos. Não é só preencher área.'},
-    {t:'Entradas fechadas e volume na frente.', d:'Linha frontal desenhada previamente e fios distribuídos para dar densidade onde o olhar vai primeiro.'},
-    {t:'Calvície avançada, resultado completo.', d:'Mesmo em casos extensos, o planejamento distribui os folículos para cobrir a área com aparência natural.'},
-    {t:'Frente redesenhada, com densidade.', d:'Entradas preenchidas respeitando o formato do rosto e o ângulo natural de crescimento dos fios.'},
-    {t:'Moldura do rosto de volta.', d:'A linha frontal muda a leitura do rosto inteiro. Aqui, um resultado discreto e muito natural.'},
-    {t:'Topo coberto, de novo.', d:'Rarefação no alto da cabeça tratada com transplante e protocolo de terapias para fortalecer os fios nativos.'},
-    {t:'Linha frontal reconstruída do zero.', d:'Desenho marcado antes do procedimento e executado fio a fio. O resultado aparece no perfil e de frente.'}
-  ];
-  const comp=$('#comparador'), imA=$('.antes',comp), imD=$('.depois',comp), box=$('#casos');
-  casos.forEach((c,i)=>{
-    const b=document.createElement('button'); b.setAttribute('aria-label','Caso '+(i+1));
-    b.innerHTML=`<img src="img/resultados/caso${i+1}-depois.webp" alt="" loading="lazy">`;
-    if(!i) b.classList.add('ativo');
-    b.onclick=()=>trocar(i); box.appendChild(b);
-    new Image().src=`img/resultados/caso${i+1}-antes.webp`;
-  });
-  function trocar(i){
-    $$('#casos button').forEach((b,k)=>b.classList.toggle('ativo',k===i));
-    comp.animate([{opacity:1},{opacity:.25},{opacity:1}],{duration:650,easing:'ease'});
-    setTimeout(()=>{ imA.src=`img/resultados/caso${i+1}-antes.webp`; imD.src=`img/resultados/caso${i+1}-depois.webp`; },300);
-    $('#caso-num').textContent=`CASO ${String(i+1).padStart(2,'0')} / ${String(casos.length).padStart(2,'0')}`;
-    $('#caso-titulo').textContent=casos[i].t; $('#caso-desc').textContent=casos[i].d;
-    animarPara(50); vis();
-  }
-  let arrastando=false, viu=false;
-  function vis(){ if(!viu){ viu=true; T.evento('ver',{content_name:'antes_depois'}); } }
-  function pos(x){ const r=comp.getBoundingClientRect(); const p=Math.max(0,Math.min(100,(x-r.left)/r.width*100)); comp.style.setProperty('--p',p+'%'); }
-  comp.addEventListener('pointerdown',e=>{ arrastando=true; comp.classList.add('mexeu'); pos(e.clientX); vis(); comp.setPointerCapture(e.pointerId); });
-  comp.addEventListener('pointermove',e=>{ if(arrastando) pos(e.clientX); });
-  comp.addEventListener('pointerup',()=>arrastando=false); comp.addEventListener('pointercancel',()=>arrastando=false);
-  function animarPara(alvo){ const ini=parseFloat(comp.style.getPropertyValue('--p'))||50, t0=performance.now();
-    (function f(t){ const k=Math.min(1,(t-t0)/700), e=1-Math.pow(1-k,3); comp.style.setProperty('--p',(ini+(alvo-ini)*e)+'%'); if(k<1) requestAnimationFrame(f); })(t0); }
-  // demonstração automática quando aparece
-  const ioC=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ ioC.disconnect();
-    setTimeout(()=>{ if(comp.classList.contains('mexeu')) return; animarPara(18); setTimeout(()=>animarPara(82),900); setTimeout(()=>animarPara(50),1800); },600); } },{threshold:.5});
-  ioC.observe(comp);
+  /* ---------- galeria de resultados ---------- */
+  const ioG=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ ioG.disconnect(); T.evento('ver',{content_name:'antes_depois'}); } },{threshold:.3});
+  ioG.observe($('#galeria'));
 
   /* ---------- contador ---------- */
   const cont=$('#contador'); const ioN=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ ioN.disconnect(); const t0=performance.now();
