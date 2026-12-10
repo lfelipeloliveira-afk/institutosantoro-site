@@ -288,6 +288,39 @@ body.menu-aberto .gaveta{opacity:1;visibility:visible}
   .lb-topo b{font-size:1.15rem}
 }
 
+
+/* ---------- padrão Santoro ---------- */
+.padrao{background:radial-gradient(900px 500px at 15% 30%,rgba(221,182,97,.09),transparent 60%),var(--marinho)}
+.padrao-topo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:end}
+.padrao-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);margin-top:clamp(50px,6vw,80px);align-items:center}
+.giga{position:relative;padding:44px 40px;border-radius:10px;border:1px solid rgba(240,212,144,.4);background:linear-gradient(160deg,rgba(240,212,144,.1),rgba(0,0,0,.15));overflow:hidden}
+.giga::after{content:"";position:absolute;right:-40px;bottom:-40px;width:220px;height:220px;background:url(img/monograma.webp) center/contain no-repeat;opacity:.07}
+.giga-rot{font:500 .72rem var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--ouro)}
+.giga-num{display:flex;align-items:flex-start;font:500 clamp(5rem,11vw,9rem)/1 var(--serif);margin:14px 0 10px}
+.giga-num small{font-size:.45em;color:var(--ouro2);margin-left:6px}
+.giga p{color:var(--mudo);max-width:420px}
+.pilares{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pilares li{display:flex;gap:24px;padding:24px 0;border-top:1px solid var(--linha)}
+.pilares li:last-child{border-bottom:1px solid var(--linha)}
+.pilares .pn{font:italic 500 2rem/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(221,182,97,.7);min-width:46px}
+.pilares h3{font-size:1.45rem;margin:0 0 6px}
+.pilares p{margin:0;font-size:.95rem;color:var(--mudo)}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(60px,8vw,100px);border-radius:12px;overflow:hidden;border:1px solid var(--linha);background:var(--abismo)}
+.kit-foto{position:relative;min-height:420px;background:#e9e1d3}
+.kit-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kit-txt{padding:clamp(30px,4vw,56px)}
+.kit-txt h3{font-size:clamp(1.9rem,3vw,2.5rem);line-height:1.1;margin:18px 0 22px}
+.kit-txt ul{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:16px}
+.kit-txt li{display:flex;flex-direction:column;gap:3px;padding-left:18px;border-left:2px solid var(--ouro)}
+.kit-txt li b{font:500 1.15rem var(--serif);color:#fff}
+.kit-txt li span{font-size:.9rem;color:var(--mudo)}
+@media (max-width:860px){
+  .padrao-topo,.padrao-grid,.kit{grid-template-columns:minmax(0,1fr)}
+  .giga{padding:32px 26px}
+  .kit-foto{min-height:0;aspect-ratio:4/5}
+  .kit-txt .btn{white-space:normal}
+}
+
 /* ---------- números ---------- */
 .numeros{background:var(--abismo);border-block:1px solid var(--linha);overflow:hidden}
 .numeros .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
@@ -557,6 +590,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
   </div>
 </header>
 <nav class="gaveta" id="gaveta" aria-label="Menu">
+  <a href="#padrao"><span>00</span>O padrão Santoro</a>
   <a href="#resultados"><span>01</span>Resultados</a>
   <a href="#espaco"><span>02</span>A clínica</a>
   <a href="#metodo"><span>03</span>Método</a>
@@ -582,7 +616,7 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
       </div>
       <div class="hero-provas">
         <div><b class="ouro-txt">+5.000</b><span>procedimentos<br>da equipe médica</span></div>
-        <div><b>FUE</b><span>sem cicatriz<br>linear</span></div>
+        <div><b>4.500+</b><span>folículos na<br>Giga Sessão</span></div>
         <div><b>12 meses</b><span>de acompanhamento<br>pós-procedimento</span></div>
       </div>
     </div>
@@ -591,6 +625,45 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
 </section>
 
 <a href="#resultados" class="tira" aria-label="Ver resultados"><div class="trilho"><div class="mini"><img src="img/resultados/caso1-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso1-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso2-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso2-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso3-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso3-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso4-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso4-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso5-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso5-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso6-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso6-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso7-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso7-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso1-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso1-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso2-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso2-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso3-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso3-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso4-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso4-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso5-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso5-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso6-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso6-depois.webp" alt="" loading="lazy"></div><div class="mini"><img src="img/resultados/caso7-antes.webp" alt="" loading="lazy"><img src="img/resultados/caso7-depois.webp" alt="" loading="lazy"></div></div><span class="tira-rot">Resultados reais · arraste ou toque para ver</span></a>
+
+<!-- ============ PADRÃO SANTORO (PUV) ============ -->
+<section class="sec padrao" id="padrao">
+  <div class="wrap">
+    <div class="padrao-topo">
+      <div class="rv">
+        <span class="eyebrow">O padrão Santoro</span>
+        <h2 style="margin-top:22px">Densidade de verdade.<br><em class="ouro-txt">Naturalidade fio a fio.</em></h2>
+      </div>
+      <p class="lead rv d1">Muita gente adia o transplante por medo de dois resultados: pouco cabelo ou cabelo com cara de boneca. O nosso método foi montado para evitar os dois.</p>
+    </div>
+    <div class="padrao-grid">
+      <div class="giga rv">
+        <span class="giga-rot">Giga Sessão</span>
+        <b class="giga-num"><span class="ouro-txt">4.500</span><small>+</small></b>
+        <p>folículos implantados por procedimento, como ponto de partida do nosso planejamento. Mais densidade em uma única cirurgia, sempre respeitando o que a sua área doadora permite.</p>
+      </div>
+      <ul class="pilares">
+        <li class="rv d1"><span class="pn">01</span><div><h3>FUE fio a fio</h3><p>Cada unidade folicular é implantada no ângulo e na direção naturais do seu cabelo. Sem tufos, sem linha reta artificial, sem cara de boneca.</p></div></li>
+        <li class="rv d2"><span class="pn">02</span><div><h3>Sem corte, sem pontos</h3><p>Anestesia local com sedação leve e alta no mesmo dia. Você volta para casa e segue a rotina em poucos dias.</p></div></li>
+        <li class="rv d3"><span class="pn">03</span><div><h3>Desenho do seu rosto</h3><p>A nova linha frontal é marcada com você antes do procedimento, respeitando proporção e idade.</p></div></li>
+        <li class="rv d4"><span class="pn">04</span><div><h3>12 meses ao seu lado</h3><p>Acompanhamento médico até o resultado se consolidar, com terapias capilares e o kit Santoro de pós-operatório.</p></div></li>
+      </ul>
+    </div>
+    <div class="kit rv">
+      <div class="kit-foto"><img src="img/kit-santoro.webp" alt="Kit pós-operatório do Instituto Santoro com boné de LED" loading="lazy"></div>
+      <div class="kit-txt">
+        <span class="eyebrow">Incluso no seu tratamento</span>
+        <h3>Cuidado completo <em class="ouro-txt">depois da cirurgia.</em></h3>
+        <ul>
+          <li><b>Boné de LED terapia</b><span>Uso em casa para auxiliar a cicatrização e o fortalecimento dos fios.</span></li>
+          <li><b>Kit pós-operatório Santoro</b><span>Shampoo, espuma, água thermal, óleo e fórmulas capilares.</span></li>
+          <li><b>Sessões de PRP e mesoterapia</b><span>Terapias para fortalecer os fios na fase de crescimento.</span></li>
+        </ul>
+        <a href="#" class="btn btn-ouro js-zap" data-origem="padrao" data-msg="Olá! Vim pelo site do Instituto Santoro e gostaria de saber mais sobre a Giga Sessão."><svg aria-hidden="true"><use href="#i-zap"/></svg>Quero saber mais</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ RESULTADOS ============ -->
 <section class="sec resultados" id="resultados">
