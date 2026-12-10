@@ -512,8 +512,9 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
   .hero .eyebrow{font-size:.62rem;letter-spacing:.3em}
   .cookies{padding:16px 18px}.cookies p{margin-bottom:12px;font-size:.8rem}
   .casos{grid-template-columns:repeat(7,64px);overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-  .jorn-fixo{display:block;position:sticky;top:72px;z-index:3;aspect-ratio:16/10;margin-bottom:28px}
-  .jorn-fixo .cap{left:12px;bottom:12px;font-size:.58rem;padding:8px 12px}
+  .jorn-fixo{display:none}
+  .rv,.bento figure{opacity:1!important;transform:none!important}
+  .bento img{transform:none!important}
   .etapa{padding-bottom:56px}
   .etapa .foto-m{display:block;margin-top:22px;border-radius:6px;aspect-ratio:16/11;object-fit:cover;width:100%;box-shadow:0 0 0 1px var(--linha)}
   .trats{grid-template-columns:1fr}
@@ -728,11 +729,11 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
       <p class="lead rv d1">Recepção reservada, salas de terapia capilar e um centro cirúrgico equipado para o transplante. Tudo em Ipanema.</p>
     </div>
     <div class="bento">
-      <figure class="rv"><img src="img/clinica/recepcao.webp" alt="Recepção do Instituto Santoro em Ipanema" loading="lazy"><figcaption>Ipanema<b>Recepção</b></figcaption></figure>
-      <figure class="rv d1"><img src="img/clinica/centro-cirurgico.webp" alt="Centro cirúrgico do Instituto Santoro" loading="lazy"><figcaption>Estrutura<b>Centro cirúrgico</b></figcaption></figure>
-      <figure class="rv d2"><img src="img/clinica/sala-procedimento.webp" alt="Sala de terapia com poltrona" loading="lazy"><figcaption>Conforto<b>Sala de terapia</b></figcaption></figure>
-      <figure class="rv d1"><img src="img/clinica/sala-terapia.webp" alt="Sala de terapia capilar com lavatório" loading="lazy"><figcaption>Tratamentos<b>Terapia capilar</b></figcaption></figure>
-      <figure class="rv d2"><img src="img/clinica/centro-cirurgico-2.webp" alt="Equipamentos do centro cirúrgico" loading="lazy"><figcaption>Segurança<b>Monitoramento</b></figcaption></figure>
+      <figure class="rv"><img src="img/clinica/recepcao.webp" alt="Recepção do Instituto Santoro em Ipanema"><figcaption>Ipanema<b>Recepção</b></figcaption></figure>
+      <figure class="rv d1"><img src="img/clinica/centro-cirurgico.webp" alt="Centro cirúrgico do Instituto Santoro"><figcaption>Estrutura<b>Centro cirúrgico</b></figcaption></figure>
+      <figure class="rv d2"><img src="img/clinica/sala-procedimento.webp" alt="Sala de terapia com poltrona"><figcaption>Conforto<b>Sala de terapia</b></figcaption></figure>
+      <figure class="rv d1"><img src="img/clinica/sala-terapia.webp" alt="Sala de terapia capilar com lavatório"><figcaption>Tratamentos<b>Terapia capilar</b></figcaption></figure>
+      <figure class="rv d2"><img src="img/clinica/centro-cirurgico-2.webp" alt="Equipamentos do centro cirúrgico"><figcaption>Segurança<b>Monitoramento</b></figcaption></figure>
     </div>
   </div>
 </section>
@@ -773,11 +774,11 @@ footer{background:var(--abismo);border-top:1px solid var(--linha);padding:70px 0
       </div>
       <div class="etapas" id="etapas">
         <div class="progresso" id="progresso"></div>
-        <div class="etapa" data-i="0" data-cap="Avaliação"><span class="quando">Primeiro passo</span><h3>Avaliação</h3><p>Você conversa com a nossa equipe, envia suas fotos e marca a avaliação, presencial em Ipanema ou online. Ali você entende o seu caso, quantos fios precisa e o que esperar.</p><img class="foto-m" src="img/clinica/recepcao.webp" alt="" loading="lazy"></div>
-        <div class="etapa" data-i="1" data-cap="O dia do procedimento"><span class="quando">Dia do procedimento</span><h3>Um dia, com calma</h3><p>Anestesia local, cuidado de ponta a ponta e uma equipe dedicada só a você. A maioria dos pacientes assiste série, conversa e vai para casa no mesmo dia.</p><img class="foto-m" src="img/cirurgia.webp" alt="" loading="lazy"></div>
-        <div class="etapa" data-i="2" data-cap="Dia 1"><span class="quando">Dia seguinte</span><h3>Os primeiros cuidados</h3><p>Você recebe as orientações de lavagem e cuidados, e fica em contato direto com a clínica. A área tratada começa a cicatrizar.</p><img class="foto-m" src="img/dia1.webp" alt="" loading="lazy"></div>
-        <div class="etapa" data-i="3" data-cap="Dia 14"><span class="quando">Duas semanas</span><h3>Vida normal</h3><p>As crostinhas saem e o visual volta ao normal. É hora de iniciar as terapias capilares do protocolo pós-procedimento.</p><img class="foto-m" src="img/dia14.webp" alt="" loading="lazy"></div>
-        <div class="etapa" data-i="4" data-cap="Mês 4"><span class="quando">A partir do 4º mês</span><h3>O cabelo nasce</h3><p>Os novos fios começam a crescer. O resultado aparece mês a mês e se consolida por volta de 12 meses, com a gente acompanhando cada etapa.</p><img class="foto-m" src="img/mes4.webp" alt="" loading="lazy"></div>
+        <div class="etapa" data-i="0" data-cap="Avaliação"><span class="quando">Primeiro passo</span><h3>Avaliação</h3><p>Você conversa com a nossa equipe, envia suas fotos e marca a avaliação, presencial em Ipanema ou online. Ali você entende o seu caso, quantos fios precisa e o que esperar.</p><img class="foto-m" decoding="async" src="img/clinica/recepcao.webp" alt=""></div>
+        <div class="etapa" data-i="1" data-cap="O dia do procedimento"><span class="quando">Dia do procedimento</span><h3>Um dia, com calma</h3><p>Anestesia local, cuidado de ponta a ponta e uma equipe dedicada só a você. A maioria dos pacientes assiste série, conversa e vai para casa no mesmo dia.</p><img class="foto-m" decoding="async" src="img/cirurgia.webp" alt="" loading="lazy"></div>
+        <div class="etapa" data-i="2" data-cap="Dia 1"><span class="quando">Dia seguinte</span><h3>Os primeiros cuidados</h3><p>Você recebe as orientações de lavagem e cuidados, e fica em contato direto com a clínica. A área tratada começa a cicatrizar.</p><img class="foto-m" decoding="async" src="img/dia1.webp" alt="" loading="lazy"></div>
+        <div class="etapa" data-i="3" data-cap="Dia 14"><span class="quando">Duas semanas</span><h3>Vida normal</h3><p>As crostinhas saem e o visual volta ao normal. É hora de iniciar as terapias capilares do protocolo pós-procedimento.</p><img class="foto-m" decoding="async" src="img/dia14.webp" alt="" loading="lazy"></div>
+        <div class="etapa" data-i="4" data-cap="Mês 4"><span class="quando">A partir do 4º mês</span><h3>O cabelo nasce</h3><p>Os novos fios começam a crescer. O resultado aparece mês a mês e se consolida por volta de 12 meses, com a gente acompanhando cada etapa.</p><img class="foto-m" decoding="async" src="img/mes4.webp" alt="" loading="lazy"></div>
       </div>
     </div>
   </div>
